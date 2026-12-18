@@ -1,0 +1,22 @@
+{
+  "all_48": {
+    "records": 48,
+    "TP": 103130,
+    "FP": 2847,
+    "FN": 6364,
+    "edge_peaks": 29,
+    "precision_ppv": 0.9731356803834794,
+    "recall_sensitivity": 0.941878093776828,
+    "f1": 0.9572517879436212
+  },
+  "classifier_44": {
+    "records": 44,
+    "TP": 97949,
+    "FP": 661,
+    "FN": 2784,
+    "edge_peaks": 28,
+    "precision_ppv": 0.9932968258797282,
+    "recall_sensitivity": 0.9723625822719466,
+    "f1": 0.9827182293835248
+  }
+}

@@ -1,0 +1,16 @@
+﻿split,AAMI_class,beats
+train,N,39233
+train,S,824
+train,V,3244
+train,F,389
+train,Q,6
+val,N,8630
+val,S,175
+val,V,560
+val,F,25
+val,Q,2
+test,N,42139
+test,S,1781
+test,V,3196
+test,F,387
+test,Q,7

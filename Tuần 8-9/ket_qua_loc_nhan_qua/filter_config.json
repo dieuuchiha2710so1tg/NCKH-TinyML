@@ -1,0 +1,41 @@
+{
+  "status": "candidate_not_adopted_for_training",
+  "fs_hz": 360,
+  "band_hz": [
+    0.5,
+    45
+  ],
+  "butterworth_prototype_order": 2,
+  "sos": [
+    [
+      0.09586325169787757,
+      0.19172650339575514,
+      0.09586325169787757,
+      1.0,
+      -0.9554665015281204,
+      0.34142599369337123
+    ],
+    [
+      1.0,
+      -2.0,
+      1.0,
+      1.0,
+      -1.9876627767258341,
+      0.9877400570579001
+    ]
+  ],
+  "initial_state": "zeros_per_record",
+  "state_across_blocks": "preserve",
+  "coefficient_order": [
+    "b0",
+    "b1",
+    "b2",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "implementation": "SOS direct form II transposed, a0=1",
+  "python": "3.11.3",
+  "numpy": "2.4.6",
+  "scipy": "1.15.3"
+}

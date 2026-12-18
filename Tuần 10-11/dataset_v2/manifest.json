@@ -1,0 +1,83 @@
+{
+  "dataset_name": "ECG_AAMI_Dataset_v2_causal_fp32_reference_aligned",
+  "version": "v2",
+  "supersedes_for_official_training": "Tuần 5-6-7/dataset_v1 (v1 kept intact for comparison)",
+  "classes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "beat_samples": 180,
+  "r_peak_index": 90,
+  "filter": {
+    "type": "Butterworth causal bandpass SOS (direct form II transposed)",
+    "band_hz": [
+      0.5,
+      45.0
+    ],
+    "prototype_order": 2,
+    "num_sections": 2,
+    "fs_hz": 360.0,
+    "dtype": "float32",
+    "initial_state": "zeros_per_record",
+    "state_across_blocks": "preserve",
+    "block_size_reference": 360,
+    "warmup_discard_samples": 720,
+    "sos_float32": [
+      [
+        0.09586325287818909,
+        0.19172650575637817,
+        0.09586325287818909,
+        1.0,
+        -0.9554665088653564,
+        0.34142598509788513
+      ],
+      [
+        1.0,
+        -2.0,
+        1.0,
+        1.0,
+        -1.9876627922058105,
+        0.9877400398254395
+      ]
+    ]
+  },
+  "r_peak_alignment": {
+    "method": "local_abs_peak_on_causal_filtered_signal",
+    "search_window_around_ref": [
+      -10,
+      20
+    ],
+    "rationale": "Khớp 99.86% chính xác 0 mẫu (99.93% trong ±2 mẫu) với vị trí cắt cửa sổ của detector nhân quả v2 trên ESP32-S3 (đều tìm argmax |x_causal|), đo trên Train/Val."
+  },
+  "split_file": "Tuần 5-6-7\\ket_qua_tuan_6\\split_train_val_test.csv",
+  "normalization_file": "normalization.json",
+  "c_header_file": "ecg_preprocessing_v2.h",
+  "split_sizes": {
+    "train": 43696,
+    "val": 9392,
+    "test": 47510
+  },
+  "exclusions": {
+    "train": {
+      "excluded_warmup_lt_720": 53,
+      "excluded_end_boundary": 4
+    },
+    "val": {
+      "excluded_warmup_lt_720": 12,
+      "excluded_end_boundary": 0
+    },
+    "test": {
+      "excluded_warmup_lt_720": 58,
+      "excluded_end_boundary": 8
+    }
+  },
+  "environment": {
+    "python": "3.11.3",
+    "numpy": "2.4.6",
+    "scipy": "1.15.3",
+    "wfdb": "4.3.1"
+  }
+}

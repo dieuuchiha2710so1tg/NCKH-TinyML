@@ -10,17 +10,20 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(BASE_DIR)
 DATA_DIR = os.path.join(PROJECT_DIR, 'mitdb', 'mit-bih-arrhythmia-database-1.0.0', 'mit-bih-arrhythmia-database-1.0.0')
 
-RECORDS = [
-    '100', '101', '102', '103', '104', '105', '106', '107', '108', '109',
-    '111', '112', '113', '114', '115', '116', '117', '118', '119', '121'
-]
+# Dùng đúng cohort phân loại cuối: 44 record không paced.
+PACED = {'102', '104', '107', '217'}
+RECORDS = sorted(
+    p[:-4] for p in os.listdir(DATA_DIR)
+    if p.endswith('.hea') and p[:-4].isdigit() and p[:-4] not in PACED
+)
+assert len(RECORDS) == 44, f'Cần 44 record không paced, tìm thấy {len(RECORDS)}'
 
 AAMI_CLASSES = {
     'N': ['N', 'L', 'R', 'e', 'j'],              # Nhịp bình thường / Blốc nhánh
     'S': ['A', 'a', 'J', 'S'],                   # Ngoại tâm thu trên thất
     'V': ['V', 'E'],                             # Ngoại tâm thu thất
     'F': ['F'],                                  # Nhịp dung hợp
-    'Q': ['/', 'f', 'Q', '?']                     # Nhịp tạo nhịp / không xác định
+    'Q': ['/', 'f', 'Q']                          # Không gộp annotation không rõ '?' vào Q
 }
 
 def map_to_aami(symbol):

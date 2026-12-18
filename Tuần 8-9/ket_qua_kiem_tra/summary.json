@@ -1,0 +1,27 @@
+{
+  "source": "Tuần 5 ±50 ms one-to-one matches on 180-sample eligible detector peaks",
+  "normalization": "Dataset v1 train mean/std applied to all splits",
+  "cohort_records": 44,
+  "counts": {
+    "test_fn": 2087,
+    "test_fp": 251,
+    "test_fp_previously_labeled": 199,
+    "test_labeled_tp": 45489,
+    "test_tp": 45489,
+    "train_fn": 682,
+    "train_fp": 382,
+    "train_fp_previously_labeled": 118,
+    "train_labeled_tp": 43071,
+    "train_tp": 43071,
+    "val_fn": 40,
+    "val_fp": 25,
+    "val_fp_previously_labeled": 21,
+    "val_labeled_tp": 9364,
+    "val_tp": 9364
+  },
+  "limits": [
+    "Detector peaks at record edges are absent from the week 3 beat files.",
+    "Only matched peaks with AAMI labels are in the NPZ files; include FP/FN when reporting end-to-end metrics.",
+    "These windows still use offline zero-phase filtering and are not a real-time ESP32 measurement."
+  ]
+}

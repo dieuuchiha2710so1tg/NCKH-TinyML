@@ -1,0 +1,15 @@
+{
+  "status": "development_experiment_not_final_hardware_protocol",
+  "hypothesis": "Choosing the first local maximum and applying refractory to rejected noise candidates can suppress later QRS candidates. Select the strongest local maximum in a bounded 72-sample interval instead.",
+  "lookback_candidates": [54, 90],
+  "candidate_hold_samples": 72,
+  "threshold_factor": 0.25,
+  "warmup_samples": 720,
+  "match_tolerance_samples": 18,
+  "selection": "Highest mean per-record F1 on the 19 Train records; ties choose shorter lookback.",
+  "validation": "Evaluate only the selected configuration on the 4 Val records. Keep the result even if it fails; no further tuning in this experiment.",
+  "test": "No Test records read by this experiment; historical detector Test diagnostics already exist and must be disclosed.",
+  "denominator": "All reference beats including warmup and record boundaries; no end-of-record artificial flush.",
+  "provisional_readiness_gate": "Validation pooled precision and recall both >= 0.95, plus streaming consistency checks. This is a development gate, not a clinical criterion or supervisor-approved target.",
+  "limitations": ["Not full original Pan-Tompkins", "No search-back or T-wave rejection", "No ESP32 timing or accuracy measurements"]
+}

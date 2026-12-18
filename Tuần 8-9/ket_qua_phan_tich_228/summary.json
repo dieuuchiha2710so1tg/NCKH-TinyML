@@ -1,0 +1,22 @@
+{
+  "record": "228",
+  "split": "test",
+  "purpose": "diagnosis_only_no_parameter_tuning",
+  "TP": 394,
+  "FP": 6,
+  "FN": 1659,
+  "recall": 0.1919142717973697,
+  "initial_levels_from_entire_record": {
+    "signal_level": 179.6182316866204,
+    "noise_level": 1.3698240595472673,
+    "threshold": 45.93192596631555
+  },
+  "candidate_count": 6466,
+  "accepted_before_refractory": 400,
+  "missed_by_reason": {
+    "candidate_rejected_by_threshold": 1641,
+    "no_refined_candidate_within_50ms": 18
+  },
+  "trace_matches_original_detector": true,
+  "warning": "Failure categories describe this implementation; they do not establish a medical cause."
+}

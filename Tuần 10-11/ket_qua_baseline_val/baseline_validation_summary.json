@@ -1,0 +1,643 @@
+{
+  "protocol_file": "Tuần 10-11/giao_thuc_danh_gia.json",
+  "evaluation_split": "validation_only",
+  "test_data_accessed": false,
+  "results": {
+    "dataset_v1_dry_run": {
+      "dataset": "dataset_v1_offline_dry_run",
+      "official_for_results": false,
+      "note": "Dataset v1 chỉ dùng chạy thử kiểm tra pipeline, KHÔNG đưa vào kết quả chính thức.",
+      "train_beats": 43744,
+      "val_beats": 9402,
+      "test_records_used": 0,
+      "models": {
+        "sgd_logistic_balanced": {
+          "seeds": [
+            42,
+            123,
+            2026
+          ],
+          "macro_f1_5class_primary": {
+            "mean": 0.2765,
+            "std": 0.0044
+          },
+          "macro_f1_4class_NSVF_secondary": {
+            "mean": 0.3428,
+            "std": 0.0047
+          },
+          "mean_record_macro_f1_present_NSVF": {
+            "mean": 0.416,
+            "std": 0.0061
+          },
+          "accuracy": {
+            "mean": 0.918,
+            "std": 0.0116
+          },
+          "per_class": {
+            "N": {
+              "support": 8640,
+              "f1_mean": 0.9614,
+              "f1_std": 0.0071,
+              "precision_mean": 0.9413,
+              "recall_mean": 0.9824
+            },
+            "S": {
+              "support": 175,
+              "f1_mean": 0.0105,
+              "f1_std": 0.0002,
+              "precision_mean": 0.0637,
+              "recall_mean": 0.0057
+            },
+            "V": {
+              "support": 560,
+              "f1_mean": 0.3992,
+              "f1_std": 0.0217,
+              "precision_mean": 0.9741,
+              "recall_mean": 0.2512
+            },
+            "F": {
+              "support": 25,
+              "f1_mean": 0.0,
+              "f1_std": 0.0,
+              "precision_mean": 0.0,
+              "recall_mean": 0.0
+            },
+            "Q": {
+              "support": 2,
+              "f1_mean": 0.0113,
+              "f1_std": 0.0047,
+              "precision_mean": 0.0057,
+              "recall_mean": 0.5
+            }
+          },
+          "seed0_confusion_matrix": {
+            "labels": [
+              "N",
+              "S",
+              "V",
+              "F",
+              "Q"
+            ],
+            "matrix": [
+              [
+                8580,
+                6,
+                4,
+                6,
+                44
+              ],
+              [
+                165,
+                1,
+                0,
+                1,
+                8
+              ],
+              [
+                309,
+                5,
+                128,
+                1,
+                117
+              ],
+              [
+                19,
+                0,
+                1,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "seed0_per_record_val": [
+            {
+              "record": "101",
+              "beats": 1864,
+              "accuracy": 0.985,
+              "macro_f1_present_NSVF": 0.4963,
+              "present_classes": [
+                "N",
+                "S",
+                "Q"
+              ]
+            },
+            {
+              "record": "118",
+              "beats": 2277,
+              "accuracy": 0.9442,
+              "macro_f1_present_NSVF": 0.3918,
+              "present_classes": [
+                "N",
+                "S",
+                "V"
+              ]
+            },
+            {
+              "record": "205",
+              "beats": 2656,
+              "accuracy": 0.9838,
+              "macro_f1_present_NSVF": 0.445,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            },
+            {
+              "record": "223",
+              "beats": 2605,
+              "accuracy": 0.8104,
+              "macro_f1_present_NSVF": 0.3072,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            }
+          ]
+        },
+        "hist_gradient_boosting_balanced": {
+          "seeds": [
+            42,
+            123,
+            2026
+          ],
+          "macro_f1_5class_primary": {
+            "mean": 0.2951,
+            "std": 0.014
+          },
+          "macro_f1_4class_NSVF_secondary": {
+            "mean": 0.3689,
+            "std": 0.0175
+          },
+          "mean_record_macro_f1_present_NSVF": {
+            "mean": 0.4296,
+            "std": 0.0123
+          },
+          "accuracy": {
+            "mean": 0.7439,
+            "std": 0.0123
+          },
+          "per_class": {
+            "N": {
+              "support": 8640,
+              "f1_mean": 0.8494,
+              "f1_std": 0.0084,
+              "precision_mean": 0.9762,
+              "recall_mean": 0.7519
+            },
+            "S": {
+              "support": 175,
+              "f1_mean": 0.2014,
+              "f1_std": 0.0402,
+              "precision_mean": 0.2555,
+              "recall_mean": 0.1695
+            },
+            "V": {
+              "support": 560,
+              "f1_mean": 0.2946,
+              "f1_std": 0.0145,
+              "precision_mean": 0.1791,
+              "recall_mean": 0.831
+            },
+            "F": {
+              "support": 25,
+              "f1_mean": 0.1303,
+              "f1_std": 0.0477,
+              "precision_mean": 0.1778,
+              "recall_mean": 0.1067
+            },
+            "Q": {
+              "support": 2,
+              "f1_mean": 0.0,
+              "f1_std": 0.0,
+              "precision_mean": 0.0,
+              "recall_mean": 0.0
+            }
+          },
+          "seed0_confusion_matrix": {
+            "labels": [
+              "N",
+              "S",
+              "V",
+              "F",
+              "Q"
+            ],
+            "matrix": [
+              [
+                6644,
+                73,
+                1908,
+                15,
+                0
+              ],
+              [
+                59,
+                33,
+                81,
+                1,
+                1
+              ],
+              [
+                71,
+                4,
+                478,
+                6,
+                1
+              ],
+              [
+                15,
+                1,
+                6,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          "seed0_per_record_val": [
+            {
+              "record": "101",
+              "beats": 1864,
+              "accuracy": 0.9689,
+              "macro_f1_present_NSVF": 0.512,
+              "present_classes": [
+                "N",
+                "S",
+                "Q"
+              ]
+            },
+            {
+              "record": "118",
+              "beats": 2277,
+              "accuracy": 0.1234,
+              "macro_f1_present_NSVF": 0.0774,
+              "present_classes": [
+                "N",
+                "S",
+                "V"
+              ]
+            },
+            {
+              "record": "205",
+              "beats": 2656,
+              "accuracy": 0.991,
+              "macro_f1_present_NSVF": 0.5544,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            },
+            {
+              "record": "223",
+              "beats": 2605,
+              "accuracy": 0.9359,
+              "macro_f1_present_NSVF": 0.6208,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "dataset_v2_official": {
+      "dataset": "dataset_v2_causal_fp32_official",
+      "official_for_results": true,
+      "note": "Dataset v2 (causal float32) là dữ liệu chính thức cho thí nghiệm Giai đoạn 2.",
+      "train_beats": 43696,
+      "val_beats": 9392,
+      "test_records_used": 0,
+      "models": {
+        "sgd_logistic_balanced": {
+          "seeds": [
+            42,
+            123,
+            2026
+          ],
+          "macro_f1_5class_primary": {
+            "mean": 0.1324,
+            "std": 0.0606
+          },
+          "macro_f1_4class_NSVF_secondary": {
+            "mean": 0.1596,
+            "std": 0.0678
+          },
+          "mean_record_macro_f1_present_NSVF": {
+            "mean": 0.1836,
+            "std": 0.1196
+          },
+          "accuracy": {
+            "mean": 0.3907,
+            "std": 0.2272
+          },
+          "per_class": {
+            "N": {
+              "support": 8630,
+              "f1_mean": 0.5357,
+              "f1_std": 0.2116,
+              "precision_mean": 0.9153,
+              "recall_mean": 0.4146
+            },
+            "S": {
+              "support": 175,
+              "f1_mean": 0.0089,
+              "f1_std": 0.0075,
+              "precision_mean": 0.0208,
+              "recall_mean": 0.0057
+            },
+            "V": {
+              "support": 560,
+              "f1_mean": 0.0806,
+              "f1_std": 0.0583,
+              "precision_mean": 0.0562,
+              "recall_mean": 0.1494
+            },
+            "F": {
+              "support": 25,
+              "f1_mean": 0.0134,
+              "f1_std": 0.0005,
+              "precision_mean": 0.007,
+              "recall_mean": 0.16
+            },
+            "Q": {
+              "support": 2,
+              "f1_mean": 0.0235,
+              "f1_std": 0.0322,
+              "precision_mean": 0.0121,
+              "recall_mean": 1.0
+            }
+          },
+          "seed0_confusion_matrix": {
+            "labels": [
+              "N",
+              "S",
+              "V",
+              "F",
+              "Q"
+            ],
+            "matrix": [
+              [
+                2098,
+                64,
+                715,
+                514,
+                5239
+              ],
+              [
+                84,
+                0,
+                1,
+                70,
+                20
+              ],
+              [
+                131,
+                5,
+                6,
+                10,
+                408
+              ],
+              [
+                11,
+                0,
+                0,
+                4,
+                10
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "seed0_per_record_val": [
+            {
+              "record": "101",
+              "beats": 1862,
+              "accuracy": 0.0338,
+              "macro_f1_present_NSVF": 0.0318,
+              "present_classes": [
+                "N",
+                "S",
+                "Q"
+              ]
+            },
+            {
+              "record": "118",
+              "beats": 2275,
+              "accuracy": 0.0273,
+              "macro_f1_present_NSVF": 0.0203,
+              "present_classes": [
+                "N",
+                "S",
+                "V"
+              ]
+            },
+            {
+              "record": "205",
+              "beats": 2653,
+              "accuracy": 0.0,
+              "macro_f1_present_NSVF": 0.0,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            },
+            {
+              "record": "223",
+              "beats": 2602,
+              "accuracy": 0.7629,
+              "macro_f1_present_NSVF": 0.2738,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            }
+          ]
+        },
+        "hist_gradient_boosting_balanced": {
+          "seeds": [
+            42,
+            123,
+            2026
+          ],
+          "macro_f1_5class_primary": {
+            "mean": 0.2481,
+            "std": 0.0096
+          },
+          "macro_f1_4class_NSVF_secondary": {
+            "mean": 0.3101,
+            "std": 0.012
+          },
+          "mean_record_macro_f1_present_NSVF": {
+            "mean": 0.4184,
+            "std": 0.0144
+          },
+          "accuracy": {
+            "mean": 0.7847,
+            "std": 0.0066
+          },
+          "per_class": {
+            "N": {
+              "support": 8630,
+              "f1_mean": 0.883,
+              "f1_std": 0.003,
+              "precision_mean": 0.9638,
+              "recall_mean": 0.8147
+            },
+            "S": {
+              "support": 175,
+              "f1_mean": 0.0589,
+              "f1_std": 0.0085,
+              "precision_mean": 0.0641,
+              "recall_mean": 0.0571
+            },
+            "V": {
+              "support": 560,
+              "f1_mean": 0.2707,
+              "f1_std": 0.003,
+              "precision_mean": 0.1759,
+              "recall_mean": 0.5875
+            },
+            "F": {
+              "support": 25,
+              "f1_mean": 0.0278,
+              "f1_std": 0.0393,
+              "precision_mean": 0.029,
+              "recall_mean": 0.0267
+            },
+            "Q": {
+              "support": 2,
+              "f1_mean": 0.0,
+              "f1_std": 0.0,
+              "precision_mean": 0.0,
+              "recall_mean": 0.0
+            }
+          },
+          "seed0_confusion_matrix": {
+            "labels": [
+              "N",
+              "S",
+              "V",
+              "F",
+              "Q"
+            ],
+            "matrix": [
+              [
+                7027,
+                132,
+                1421,
+                45,
+                5
+              ],
+              [
+                72,
+                9,
+                92,
+                2,
+                0
+              ],
+              [
+                183,
+                38,
+                332,
+                7,
+                0
+              ],
+              [
+                15,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          "seed0_per_record_val": [
+            {
+              "record": "101",
+              "beats": 1862,
+              "accuracy": 0.9801,
+              "macro_f1_present_NSVF": 0.5256,
+              "present_classes": [
+                "N",
+                "S",
+                "Q"
+              ]
+            },
+            {
+              "record": "118",
+              "beats": 2275,
+              "accuracy": 0.3077,
+              "macro_f1_present_NSVF": 0.163,
+              "present_classes": [
+                "N",
+                "S",
+                "V"
+              ]
+            },
+            {
+              "record": "205",
+              "beats": 2653,
+              "accuracy": 0.9857,
+              "macro_f1_present_NSVF": 0.5269,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            },
+            {
+              "record": "223",
+              "beats": 2602,
+              "accuracy": 0.8563,
+              "macro_f1_present_NSVF": 0.4253,
+              "present_classes": [
+                "N",
+                "S",
+                "V",
+                "F"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

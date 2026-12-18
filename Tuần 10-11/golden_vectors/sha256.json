@@ -1,0 +1,8 @@
+{
+  "ecg_golden_vectors.h": "0bfea30aed47da99520f021db7273b83bc0486a57d99acc535fff8d6ab7f1493",
+  "golden_rec101_start_4s.csv": "ff3b61aae88c90343aea95c49d754c1c2fec87b9922193cf4c5a1dc241632f4b",
+  "golden_rec106_mid_4s.csv": "64287b315f7e953819a4b74b89241868ccc42b7819b3cbd20c75f1c12d52bc3c",
+  "golden_rec118_start_4s.csv": "68b9086dc909aa3c6806b682ee1661aeb8a7761bfa29295b4c2f681a8c5cf3b2",
+  "golden_vectors.npz": "e3fa0b5d277884be08917cebcb4d39abb782a0664840a44c4845342bc52f52d4",
+  "golden_vectors_spec.json": "6e7f858475dfb67235aa6e256cfcdef78cc1efc5b6889038cd877618b960cebb"
+}

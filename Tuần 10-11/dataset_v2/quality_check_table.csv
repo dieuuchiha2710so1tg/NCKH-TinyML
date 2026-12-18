@@ -1,0 +1,20 @@
+﻿check,passed,detail
+train: đúng 180 mẫu/nhịp,True,"(43696, 180)"
+train: kiểu float32,True,float32
+train: không NaN/Inf,True,finite=7865280/7865280
+train: nhãn hợp lệ 5 lớp AAMI,True,"['F', 'N', 'Q', 'S', 'V']"
+train: record đúng split,True,19 records
+train: sau warm-up 720 mẫu,True,min_start=747
+val: đúng 180 mẫu/nhịp,True,"(9392, 180)"
+val: kiểu float32,True,float32
+val: không NaN/Inf,True,finite=1690560/1690560
+val: nhãn hợp lệ 5 lớp AAMI,True,"['F', 'N', 'Q', 'S', 'V']"
+val: record đúng split,True,4 records
+val: sau warm-up 720 mẫu,True,min_start=856
+test: đúng 180 mẫu/nhịp,True,"(47510, 180)"
+test: kiểu float32,True,float32
+test: không NaN/Inf,True,finite=8551800/8551800
+test: nhãn hợp lệ 5 lớp AAMI,True,"['F', 'N', 'Q', 'S', 'V']"
+test: record đúng split,True,21 records
+test: sau warm-up 720 mẫu,True,min_start=753
+Không giao nhau bệnh nhân giữa Train/Val/Test,True,patients: 18/4/21

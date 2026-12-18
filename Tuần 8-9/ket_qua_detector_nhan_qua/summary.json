@@ -1,0 +1,28 @@
+{
+  "status": "prototype_not_approved_for_deployment",
+  "test_records_used": 0,
+  "warmup_samples": 720,
+  "warmup_FN_included": true,
+  "chunk_and_prefix_checks_passed": true,
+  "limitations": [
+    "No search-back or T-wave rejection.",
+    "Not measured on ESP32-S3.",
+    "No model trained on causal windows yet."
+  ],
+  "splits": {
+    "train": {
+      "TP": 33257,
+      "FP": 2749,
+      "FN": 10496,
+      "precision": 0.9236516136199522,
+      "recall": 0.7601078783169154
+    },
+    "val": {
+      "TP": 7287,
+      "FP": 947,
+      "FN": 2117,
+      "precision": 0.8849890697109546,
+      "recall": 0.7748830284985113
+    }
+  }
+}

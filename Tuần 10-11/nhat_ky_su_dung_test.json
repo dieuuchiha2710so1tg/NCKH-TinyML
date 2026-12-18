@@ -1,0 +1,53 @@
+{
+  "log_version": "1.0",
+  "policy": {
+    "split_frozen": true,
+    "record_228_knowledge_frozen": true,
+    "rule_for_detector_changes": "Mọi thay đổi ngưỡng/thuật toán detector phải chứng minh được trên Train/Val; cấm tinh chỉnh theo record 228.",
+    "pre_test_lock_required": true
+  },
+  "test_records_count": 21,
+  "classifier_test_exposure_count": 0,
+  "events": [
+    {
+      "id": 1,
+      "phase": "Tuần 5",
+      "script": "Tuần 5-6-7/01_kiem_dinh_detector_R_peak.ipynb",
+      "what_was_viewed": "Precision/Recall/F1 detector Pan-Tompkins offline trên toàn 48 bản ghi MIT-BIH.",
+      "decisions_affected": "none",
+      "classifier_affected": false
+    },
+    {
+      "id": 2,
+      "phase": "Tuần 6-7",
+      "script": "Tuần 5-6-7/02_chot_train_val_test_theo_benh_nhan.ipynb; 03_dong_goi_dataset_v1.ipynb",
+      "what_was_viewed": "Phân bố số nhịp 5 lớp AAMI và kiểm tra NaN/Inf/shape khi đóng gói Dataset v1.",
+      "decisions_affected": "none (normalization fit strictly on Train)",
+      "classifier_affected": false
+    },
+    {
+      "id": 3,
+      "phase": "Tuần 8-9",
+      "script": "Tuần 8-9/01_kiem_tra_detector_aligned.py; 02_kiem_dinh_toan_tin_hieu.py; 05_kiem_tra_va_luu_phien_ban.py",
+      "what_was_viewed": "Sửa lỗi ghép nhãn ±50 ms, kiểm định toàn tín hiệu 48 bản ghi và xác minh SHA-256.",
+      "decisions_affected": "none",
+      "classifier_affected": false
+    },
+    {
+      "id": 4,
+      "phase": "Tuần 8-9",
+      "script": "Tuần 8-9/03_phan_tich_record_228.py",
+      "what_was_viewed": "Truy vết 1.659 nhịp bỏ sót của detector offline cũ trên record 228 (Test): 1.641/1.659 bị loại ở bước ngưỡng.",
+      "decisions_affected": "diagnostic_only; detector v2 selection used Train/Val only; record 228 information frozen for all future tuning; disclose in Limitations.",
+      "classifier_affected": false
+    },
+    {
+      "id": 5,
+      "phase": "Tuần 10-11",
+      "script": "Tuần 10-11/03_dong_goi_dataset_v2.py",
+      "what_was_viewed": "Đóng gói dataset_v2/test.npz bằng tham số lọc/căn R/chuẩn hóa đã chốt hoàn toàn trên Train/Val và kiểm tra toàn vẹn/SHA-256.",
+      "decisions_affected": "none",
+      "classifier_affected": false
+    }
+  ]
+}

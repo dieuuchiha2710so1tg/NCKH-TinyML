@@ -1,0 +1,35 @@
+{
+  "method": "global_zscore_fit_on_train_only",
+  "dtype": "float32",
+  "train_mean_f64": 0.008472256229329764,
+  "train_std_f64": 0.4261450172369256,
+  "train_mean_f32": 0.008472256362438202,
+  "train_std_f32": 0.4261450171470642,
+  "formula": "x_normalized = (x_f32 - train_mean_f32) / train_std_f32",
+  "split_stats": [
+    {
+      "split": "train",
+      "beats": 43696,
+      "mean_before": 0.008472,
+      "std_before": 0.426145,
+      "mean_after": -0.0,
+      "std_after": 1.0
+    },
+    {
+      "split": "val",
+      "beats": 9392,
+      "mean_before": -0.019754,
+      "std_before": 0.37856,
+      "mean_after": -0.066236,
+      "std_after": 0.888336
+    },
+    {
+      "split": "test",
+      "beats": 47510,
+      "mean_before": 0.00959,
+      "std_before": 0.392681,
+      "mean_after": 0.002622,
+      "std_after": 0.921472
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "records_tested": 23,
+  "splits": [
+    "train",
+    "val"
+  ],
+  "test_records_used": 0,
+  "block_sizes": [
+    127,
+    360,
+    1024
+  ],
+  "single_sample_prefix_length": 4096,
+  "max_block_difference": 0.0,
+  "max_fp32_difference_mv": 0.0010202051006551471,
+  "future_change_invariance_passed": true,
+  "scope": "filter_only_not_causal_detector_or_hardware_validation"
+}

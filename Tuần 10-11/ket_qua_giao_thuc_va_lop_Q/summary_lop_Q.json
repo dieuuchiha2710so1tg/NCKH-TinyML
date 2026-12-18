@@ -1,0 +1,84 @@
+{
+  "support_by_split": {
+    "train": 6,
+    "val": 2,
+    "test": 7
+  },
+  "test_7Q_single_miss_impact_fp0": {
+    "recall_drop_per_1_missed_beat_pp": 14.2857,
+    "min_macro_f1_drop_pp": 1.5385,
+    "max_macro_f1_drop_pp": 5.0,
+    "examples": [
+      {
+        "transition": "TP 7->TP 6 (FP=0)",
+        "f1_Q_after_pct": 92.3077,
+        "drop_f1_Q_pp": 7.6923,
+        "drop_macro_f1_pp": 1.5385
+      },
+      {
+        "transition": "TP 6->TP 5 (FP=0)",
+        "f1_Q_after_pct": 83.3333,
+        "drop_f1_Q_pp": 8.9744,
+        "drop_macro_f1_pp": 1.7949
+      },
+      {
+        "transition": "TP 5->TP 4 (FP=0)",
+        "f1_Q_after_pct": 72.7273,
+        "drop_f1_Q_pp": 10.6061,
+        "drop_macro_f1_pp": 2.1212
+      },
+      {
+        "transition": "TP 4->TP 3 (FP=0)",
+        "f1_Q_after_pct": 60.0,
+        "drop_f1_Q_pp": 12.7273,
+        "drop_macro_f1_pp": 2.5455
+      },
+      {
+        "transition": "TP 3->TP 2 (FP=0)",
+        "f1_Q_after_pct": 44.4444,
+        "drop_f1_Q_pp": 15.5556,
+        "drop_macro_f1_pp": 3.1111
+      },
+      {
+        "transition": "TP 2->TP 1 (FP=0)",
+        "f1_Q_after_pct": 25.0,
+        "drop_f1_Q_pp": 19.4444,
+        "drop_macro_f1_pp": 3.8889
+      },
+      {
+        "transition": "TP 1->TP 0 (FP=0)",
+        "f1_Q_after_pct": 0.0,
+        "drop_f1_Q_pp": 25.0,
+        "drop_macro_f1_pp": 5.0
+      }
+    ],
+    "comparison_with_2pp_threshold": "Đoán sai chỉ 1/7 nhịp Q (khi FP=0) làm F1(Q) giảm từ 7.69 đến 25.00 điểm phần trăm, kéo Macro-F1 5 lớp giảm từ 1.54 đến 5.00 điểm phần trăm. Mức dao động của một mẫu đơn lẻ đã xấp xỉ hoặc vượt ngưỡng cho phép 2.00 điểm phần trăm giữa mô hình D và B."
+  },
+  "val_2Q_single_miss_impact_fp0": {
+    "recall_drop_per_1_missed_beat_pp": 50.0,
+    "transitions": [
+      {
+        "transition": "TP 2->TP 1 (FP=0)",
+        "f1_Q_after_pct": 66.6667,
+        "drop_f1_Q_pp": 33.3333,
+        "drop_macro_f1_pp": 6.6667
+      },
+      {
+        "transition": "TP 1->TP 0 (FP=0)",
+        "f1_Q_after_pct": 0.0,
+        "drop_f1_Q_pp": 66.6667,
+        "drop_macro_f1_pp": 13.3333
+      }
+    ],
+    "val_selection_policy": {
+      "primary_selection_criterion": "macro_f1_4class_NSVF",
+      "guardrails": [
+        "Kiểm tra đồng thời mean_record_macro_f1_present_NSVF trên 4 bản ghi Val (101, 118, 205, 223) để tránh một bản ghi (như 118) kéo lệch quyết định.",
+        "Kiểm tra F1 lớp V và lớp S không bị sụp đổ.",
+        "Nếu hai cấu hình chênh nhau < 0.5 điểm phần trăm về Macro-F1 4 lớp, ưu tiên cấu hình có Macro-F1 5 lớp cao hơn hoặc nhẹ hơn (ít tham số/arena hơn)."
+      ],
+      "rationale": "Validation chỉ có 2 nhịp lớp Q (đều ở bản ghi 101). Nếu chọn checkpoint/siêu tham số thuần theo Macro-F1 5 lớp, chỉ 1 nhịp Q đổi nhãn có thể làm Macro-F1 nhảy 6.67–13.33 điểm phần trăm, gây nhiễu nghiêm trọng. Macro-F1 5 lớp vẫn luôn là chỉ số báo cáo chính thức của đề tài."
+    }
+  },
+  "test_data_accessed": false
+}

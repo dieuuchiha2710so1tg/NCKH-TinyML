@@ -1,0 +1,38 @@
+{
+  "matching_boundary_and_uniqueness": true,
+  "zero_signal_no_peaks": true,
+  "block_sizes": [
+    1,
+    127,
+    360,
+    1024,
+    20000
+  ],
+  "future_invariance": true,
+  "rows": [
+    {
+      "record": "106",
+      "lookback": 54,
+      "events": 61,
+      "passed": true
+    },
+    {
+      "record": "106",
+      "lookback": 90,
+      "events": 61,
+      "passed": true
+    },
+    {
+      "record": "208",
+      "lookback": 54,
+      "events": 93,
+      "passed": true
+    },
+    {
+      "record": "208",
+      "lookback": 90,
+      "events": 93,
+      "passed": true
+    }
+  ]
+}

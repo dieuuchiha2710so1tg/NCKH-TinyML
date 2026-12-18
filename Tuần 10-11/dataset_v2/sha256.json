@@ -1,0 +1,12 @@
+{
+  "class_distribution.csv": "d9d5c6a92eaa22497bd5a6a51c5c87a976f433c37cf8995d21c1db00ee5a2f95",
+  "ecg_preprocessing_v2.h": "6ab29be5b3e26d9e9b8aaa9548a89c2102088ff3e6803a14ee6e65d0c97ecffa",
+  "figures/waveform_mau_dataset_v2_train.png": "2d59ba18e211a68f7a4ce9fa26983ab268197d4cdd6487dd68efefc485959310",
+  "manifest.json": "69cbeca182bd9e6305cf639014d6079fe8e105953428f4894fb26b8d92a60763",
+  "normalization.json": "baf4c6a0395c0e41fa9751bea5a250229ff941f65f16ff1e37de0f94233ce170",
+  "quality_check_table.csv": "aa501add44d21e453dcfd6361ed744d023ad4390afa7354e0a1b30eeeb3754d0",
+  "README.md": "58299dfb8023a78263028e3b28c188bc996323e5363f749811aed4f578de5203",
+  "test.npz": "1e2f6e03f663a8466114ed3c5fc0a5afd89fa204ca993f237779f5f20ef5e26a",
+  "train.npz": "14db680debbc80f8bdd93697263524184a257362762829ea1aad37083558efbd",
+  "val.npz": "3794f701a0479ae121356742c5ff1899b750bb31da0250a55bef1b6e783d99fb"
+}

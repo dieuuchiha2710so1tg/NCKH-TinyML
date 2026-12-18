@@ -1,0 +1,52 @@
+{
+  "purpose": "Đối chiếu từng mẫu giữa bản chuẩn float32 trên PC và firmware ESP32-S3",
+  "test_records_used": 0,
+  "acceptance_thresholds": {
+    "filter_max_abs_error_mv": 0.0001,
+    "filter_rmse_mv": 2e-05,
+    "normalized_max_abs_error": 0.0003,
+    "rationale": "Sai khác đo được giữa vòng lặp Direct Form II Transposed float32 tường minh và scipy.signal.sosfilt(float32) trên PC tối đa là 0.000e+00 mV. Đặt ngưỡng 1e-4 mV (≈ 0.01% biên độ QRS 1 mV) đủ chặt để bắt lỗi sai hệ số/thứ tự trạng thái và đủ dung sai cho khác biệt làm tròn FMA trên ESP32-S3 Xtensa LX7."
+  },
+  "max_df2t_vs_scipy_err_mv": 0.0,
+  "segments": [
+    {
+      "name": "rec101_start_4s",
+      "record": "101",
+      "split": "val",
+      "start": 0,
+      "length": 1440,
+      "purpose": "Kiểm tra khởi tạo zi=0 và đáp ứng quá độ qua mốc 720 mẫu (2s) trên bản ghi Val 101",
+      "c_header_samples": 1440,
+      "df2t_c_loop_vs_scipy_max_abs_err_mv": 0.0,
+      "filtered_min_mv": -0.349506,
+      "filtered_max_mv": 1.381265,
+      "norm_after_warmup_std": 0.447382
+    },
+    {
+      "name": "rec118_start_4s",
+      "record": "118",
+      "split": "val",
+      "start": 0,
+      "length": 1440,
+      "purpose": "Kiểm tra lọc nhân quả trên bản ghi Val 118 (RBBB/biên độ lớn)",
+      "c_header_samples": 360,
+      "df2t_c_loop_vs_scipy_max_abs_err_mv": 0.0,
+      "filtered_min_mv": -1.426317,
+      "filtered_max_mv": 1.330039,
+      "norm_after_warmup_std": 0.77223
+    },
+    {
+      "name": "rec106_mid_4s",
+      "record": "106",
+      "split": "train",
+      "start": 18000,
+      "length": 1440,
+      "purpose": "Kiểm tra đoạn tín hiệu Train 106 có biến thiên nhịp N/V (chạy độc lập từ zi=0)",
+      "c_header_samples": 360,
+      "df2t_c_loop_vs_scipy_max_abs_err_mv": 0.0,
+      "filtered_min_mv": -0.295462,
+      "filtered_max_mv": 1.125246,
+      "norm_after_warmup_std": 0.454413
+    }
+  ]
+}

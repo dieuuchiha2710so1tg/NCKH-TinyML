@@ -1,0 +1,52 @@
+{
+  "protocol_name": "TinyML_ECG_Evaluation_Protocol_v2",
+  "classes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "secondary_classes": [
+    "N",
+    "S",
+    "V",
+    "F"
+  ],
+  "zero_division": 0.0,
+  "zero_division_explanation": "Nếu mô hình không dự đoán bất kỳ nhịp nào thuộc lớp c (TP+FP=0), Precision(c)=0.0 và F1(c)=0.0; nếu lớp c không có mẫu nào trong tập con (TP+FN=0), Recall(c)=0.0 và F1(c)=0.0.",
+  "primary_reporting_metric": "macro_f1_5class",
+  "secondary_reporting_metric": "macro_f1_4class_NSVF",
+  "validation_model_selection": {
+    "primary_selection_criterion": "macro_f1_4class_NSVF",
+    "guardrails": [
+      "Kiểm tra đồng thời mean_record_macro_f1_present_NSVF trên 4 bản ghi Val (101, 118, 205, 223) để tránh một bản ghi (như 118) kéo lệch quyết định.",
+      "Kiểm tra F1 lớp V và lớp S không bị sụp đổ.",
+      "Nếu hai cấu hình chênh nhau < 0.5 điểm phần trăm về Macro-F1 4 lớp, ưu tiên cấu hình có Macro-F1 5 lớp cao hơn hoặc nhẹ hơn (ít tham số/arena hơn)."
+    ],
+    "rationale": "Validation chỉ có 2 nhịp lớp Q (đều ở bản ghi 101). Nếu chọn checkpoint/siêu tham số thuần theo Macro-F1 5 lớp, chỉ 1 nhịp Q đổi nhãn có thể làm Macro-F1 nhảy 6.67–13.33 điểm phần trăm, gây nhiễu nghiêm trọng. Macro-F1 5 lớp vẫn luôn là chỉ số báo cáo chính thức của đề tài."
+  },
+  "imbalance_handling_policy": "Chỉ áp dụng xử lý mất cân bằng (class weight hoặc oversampling) trên tập Train. Tuyệt đối không chuyển bản ghi giữa Train/Val/Test để tăng số mẫu lớp Q.",
+  "required_outputs_per_experiment": [
+    "macro_f1_5class (mean ± std across 3 seeds)",
+    "macro_f1_4class_NSVF (mean ± std across 3 seeds, clearly labeled secondary)",
+    "per-class precision, recall, f1, and support",
+    "5x5 confusion matrix",
+    "per-record metrics table on Validation (and on Test at final evaluation)"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "proposal_targets": {
+    "int8_vs_fp32_max_macro_f1_drop_pp": 3.0,
+    "compact_vs_base_int8_max_macro_f1_drop_pp": 2.0,
+    "compact_vs_base_int8_min_arena_reduction_pct": 20.0,
+    "reference_macro_f1_pct": 85.0,
+    "reference_v_f1_pct": 85.0,
+    "reference_arena_max_kb": 50.0,
+    "reference_model_max_kb": 100.0,
+    "reference_p95_invoke_max_ms": 100.0
+  }
+}

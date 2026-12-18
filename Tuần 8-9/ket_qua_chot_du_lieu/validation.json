@@ -1,0 +1,53 @@
+{
+  "status": "technical_checks_passed_protocol_pending_supervisor",
+  "normalization_recomputed_from_train_only": true,
+  "splits": [
+    {
+      "split": "train",
+      "beats": 43744,
+      "records": 19,
+      "patient_groups": 18,
+      "classes": {
+        "N": 39277,
+        "S": 824,
+        "V": 3247,
+        "F": 390,
+        "Q": 6
+      }
+    },
+    {
+      "split": "val",
+      "beats": 9402,
+      "records": 4,
+      "patient_groups": 4,
+      "classes": {
+        "N": 8640,
+        "S": 175,
+        "V": 560,
+        "F": 25,
+        "Q": 2
+      }
+    },
+    {
+      "split": "test",
+      "beats": 47562,
+      "records": 21,
+      "patient_groups": 21,
+      "classes": {
+        "N": 42185,
+        "S": 1782,
+        "V": 3201,
+        "F": 387,
+        "Q": 7
+      }
+    }
+  ],
+  "patient_overlap": false,
+  "files_hashed": 293,
+  "versions": {
+    "python": "3.11.3",
+    "numpy": "2.4.6",
+    "scipy": "1.15.3",
+    "wfdb": "4.3.1"
+  }
+}
