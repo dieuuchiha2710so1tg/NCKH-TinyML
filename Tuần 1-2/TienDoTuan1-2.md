@@ -11,5 +11,5 @@
 ## Kết quả và giới hạn
 
 - Đây là khảo sát và thử nghiệm, chưa phải pipeline 48 record hay bộ dữ liệu huấn luyện.
-- Biểu đồ/báo cáo lịch sử tuần 1–2 ban đầu đưa `?` vào Q và tính cả paced record; vì vậy không dùng số liệu trong báo cáo cũ làm phân bố lớp của cohort cuối. Script hiện đã sửa theo quy ước Dataset v1; hình `hinh3_phan_bo_aami.png` đã được tạo lại.
+- Biểu đồ/báo cáo tuần 1–2 ban đầu đưa `?` vào Q và tính cả paced record; script hiện đã sửa theo quy ước Dataset v1 (44 bản ghi không paced), hình `hinh3_phan_bo_aami.png` đã được tạo lại và cập nhật đồng bộ vào `Bao_cao_tien_do_tuan_1_2_TinyML.docx`.
 - Bộ lọc `filtfilt` cần tín hiệu tương lai, chỉ dùng offline; khi triển khai thời gian thực phải có phương án nhân quả.

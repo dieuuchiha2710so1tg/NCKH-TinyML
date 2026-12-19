@@ -22,7 +22,7 @@ Kết quả nằm trong `ket_qua_phan_tich_228/`. Record 228 thuộc Test và ch
 
 ### Bộ lọc nhân quả
 
-`04_kiem_tra_bo_loc_nhan_qua.py` dùng bộ lọc SOS có trạng thái, chỉ dựa vào mẫu hiện tại và quá khứ. Đã kiểm tra trên 23 record Train/Val: chia khối 127/360/1.024 mẫu cho kết quả giống xử lý liên tục trong phép đo float64 (sai khác lớn nhất 0); kiểm tra từng mẫu trên 4.096 mẫu đầu cũng đạt. Thay đổi phần tín hiệu tương lai không làm thay đổi đầu ra trước đó. Sai khác lớn nhất giữa bộ lọc float32 và float64 là khoảng 0,001021 mV.
+`04_kiem_tra_bo_loc_nhan_qua.py` dùng bộ lọc SOS có trạng thái, chỉ dựa vào mẫu hiện tại và quá khứ. Đã kiểm tra trên 23 record Train/Val: chia khối 127/360/1.024 mẫu cho kết quả giống xử lý liên tục trong phép đo float64 (sai khác lớn nhất 0); kiểm tra từng mẫu trên 4.096 mẫu đầu cũng đạt. Thay đổi phần tín hiệu tương lai không làm thay đổi đầu ra trước đó. Sai khác lớn nhất giữa bộ lọc float32 và float64 là khoảng 0,001020 mV.
 
 Đã xuất hệ số, cấu hình, bảng sai số và header C ở `ket_qua_loc_nhan_qua/`. Đây là kiểm chứng trên máy tính; chưa phải xác nhận tương đương với firmware. Lọc một chiều làm thay đổi pha/biên độ so với Dataset v1, vì vậy chưa dùng dữ liệu nhân quả thay thế ngầm dữ liệu CNN hiện tại.
 
